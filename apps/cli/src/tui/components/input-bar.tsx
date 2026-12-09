@@ -5,7 +5,9 @@ import {
 	stripAnsiSequences,
 	type TextareaRenderable,
 } from "@opentui/core";
+import { useTerminalDimensions } from "@opentui/react";
 import { useCallback, useRef } from "react";
+import { composerMaxLines } from "../utils/composer-window";
 import {
 	readClipboardImageDataUrl,
 	readImagePasteAttachment,
@@ -60,6 +62,7 @@ function readTextPaste(event: PasteEvent): string | null {
 }
 
 export function InputBar(props: InputBarProps) {
+	const { height } = useTerminalDimensions();
 	const {
 		accent,
 		ruleColor,
@@ -232,7 +235,7 @@ export function InputBar(props: InputBarProps) {
 					flexGrow={1}
 					cursorColor={accent}
 					minHeight={1}
-					maxHeight={5}
+					maxHeight={composerMaxLines(height)}
 					wrapMode="word"
 					keyBindings={[
 						{ name: "return", action: "submit" },

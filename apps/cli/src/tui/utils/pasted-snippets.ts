@@ -3,7 +3,7 @@ export interface PastedTextSnippet {
 	text: string;
 }
 
-export const LARGE_PASTE_LINE_THRESHOLD = 5;
+export const LARGE_PASTE_CHAR_THRESHOLD = 1000;
 
 const PREVIEW_MAX_CHARS = 48;
 
@@ -14,7 +14,13 @@ export function countPastedTextLines(text: string): number {
 }
 
 export function shouldCompactPastedText(text: string): boolean {
-	return countPastedTextLines(text) >= LARGE_PASTE_LINE_THRESHOLD;
+	let codePoints = 0;
+	const codePointsIn = text[Symbol.iterator]();
+	while (!codePointsIn.next().done) {
+		codePoints += 1;
+		if (codePoints > LARGE_PASTE_CHAR_THRESHOLD) return true;
+	}
+	return false;
 }
 
 function previewText(text: string): string {

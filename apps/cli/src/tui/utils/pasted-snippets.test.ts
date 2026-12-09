@@ -13,10 +13,19 @@ describe("pasted text snippet helpers", () => {
 		expect(countPastedTextLines("one\ntwo\nthree\nfour\n")).toBe(4);
 	});
 
-	it("compacts pastes at the large paste line threshold", () => {
+	it("compacts pastes above 1000 code points", () => {
+		const thumbsUp = "\u{1F44D}";
+		expect(thumbsUp).toHaveLength(2);
+		expect(shouldCompactPastedText("a".repeat(1000))).toBe(false);
+		expect(shouldCompactPastedText("a".repeat(1001))).toBe(true);
+		expect(shouldCompactPastedText(thumbsUp.repeat(1000))).toBe(false);
+		expect(shouldCompactPastedText(thumbsUp.repeat(1001))).toBe(true);
 		expect(shouldCompactPastedText("one\ntwo\nthree\nfour")).toBe(false);
 		expect(shouldCompactPastedText("one\ntwo\nthree\nfour\n")).toBe(false);
-		expect(shouldCompactPastedText("one\ntwo\nthree\nfour\nfive")).toBe(true);
+		expect(shouldCompactPastedText("one\ntwo\nthree\nfour\nfive")).toBe(false);
+		expect(shouldCompactPastedText("one\ntwo\nthree\nfour\nfive\nsix")).toBe(
+			false,
+		);
 	});
 
 	it("formats a compact single-line marker with preview text", () => {
