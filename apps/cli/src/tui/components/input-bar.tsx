@@ -48,6 +48,7 @@ export interface InputBarProps {
 	}) => void;
 	onFocusRequest?: () => void;
 	textareaRef?: React.MutableRefObject<TextareaHandle | null>;
+	maxLines?: number;
 }
 
 function readTextPaste(event: PasteEvent): string | null {
@@ -235,7 +236,7 @@ export function InputBar(props: InputBarProps) {
 					flexGrow={1}
 					cursorColor={accent}
 					minHeight={1}
-					maxHeight={composerMaxLines(height)}
+					maxHeight={props.maxLines ?? composerMaxLines(height)}
 					wrapMode="word"
 					keyBindings={[
 						{ name: "return", action: "submit" },

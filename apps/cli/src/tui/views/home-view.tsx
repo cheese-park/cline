@@ -22,6 +22,7 @@ import {
 } from "../palette";
 import { getThemeModeAccent } from "../themes";
 import { HOME_VIEW_MAX_WIDTH, type TuiProps } from "../types";
+import { homeComposerMaxLines } from "../utils/composer-window";
 
 export function HomeView(props: {
 	config: TuiProps["config"];
@@ -127,6 +128,7 @@ export function HomeView(props: {
 					onLargeTextPaste={onLargeTextPaste}
 					onFocusRequest={props.onInputFocusRequest}
 					textareaRef={props.textareaRef}
+					maxLines={homeComposerMaxLines(height, DROPDOWN_MAX_HEIGHT + 1)}
 				/>
 
 				<box flexDirection="column" height={DROPDOWN_MAX_HEIGHT + 1}>
